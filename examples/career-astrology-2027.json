@@ -1,0 +1,34 @@
+{
+  "hero": "384810764.jpg",
+  "panel": "#02060F",
+  "fadeStart": 280,
+  "accent": "#36D8EE",
+  "heroSize": "auto 100%",
+  "heroPos": "right 50%",
+  "lines": [
+    {
+      "t": "Career Astrology 2027:",
+      "s": "reg",
+      "key": "Career",
+      "size": 28
+    },
+    {
+      "t": "Who Will Achieve",
+      "s": "reg",
+      "size": 28
+    },
+    {
+      "t": "Professional",
+      "s": "reg",
+      "after": {
+        "script": "Success?",
+        "font": "sign",
+        "size": 52,
+        "rot": -4,
+        "x": 8,
+        "y": 10
+      },
+      "size": 28
+    }
+  ]
+}

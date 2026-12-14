@@ -1,0 +1,32 @@
+{
+  "hero": "143477814.jpg",
+  "panel": "#07030F",
+  "fadeStart": 250,
+  "accent": "#E6B8E8",
+  "heroSize": "auto 100%",
+  "heroPos": "right 50%",
+  "lines": [
+    {
+      "t": "All Zodiac Signs &",
+      "s": "reg"
+    },
+    {
+      "t": "Their Biggest",
+      "s": "reg"
+    },
+    {
+      "script": "Opportunities",
+      "font": "sign",
+      "size": 50,
+      "rot": -4,
+      "x": 48,
+      "y": 6,
+      "mt": -4,
+      "mb": -12
+    },
+    {
+      "t": "in 2027",
+      "s": "reg"
+    }
+  ]
+}

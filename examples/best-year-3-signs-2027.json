@@ -1,0 +1,33 @@
+{
+  "hero": "416916039.jpg",
+  "panel": "#000000",
+  "fadeStart": 290,
+  "accent": "#36D8EE",
+  "heroSize": "auto 100%",
+  "heroPos": "right 50%",
+  "lines": [
+    {
+      "t": "Which 3 Zodiac Signs",
+      "s": "reg",
+      "size": 29
+    },
+    {
+      "t": "Will Have the",
+      "s": "reg",
+      "after": {
+        "script": "Best Year",
+        "font": "sign",
+        "size": 46,
+        "rot": -4,
+        "x": 4,
+        "y": 10
+      },
+      "size": 29
+    },
+    {
+      "t": "in 2027?",
+      "s": "reg",
+      "size": 29
+    }
+  ]
+}

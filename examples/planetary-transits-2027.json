@@ -1,0 +1,22 @@
+{
+  "hero": "385451268.jpg",
+  "panel": "#000000",
+  "fadeStart": 250,
+  "accent": "#F7C21A",
+  "heroSize": "auto 110%",
+  "heroPos": "200px 50%",
+  "lines": [
+    {
+      "t": "Impact of the 9",
+      "s": "reg"
+    },
+    {
+      "t": "Planetary Transits",
+      "s": "bold"
+    },
+    {
+      "t": "in 2027",
+      "s": "reg"
+    }
+  ]
+}

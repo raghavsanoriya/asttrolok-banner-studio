@@ -1,0 +1,12 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# downloaded stock images (licensed to the key owner) and exports
+data/
+*.local.*
+
+node_modules/
+.DS_Store
+Thumbs.db

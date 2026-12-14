@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asttrolok Banner Studio</title>
+<link rel="icon" href="assets/asttrolok-logo-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Baloo+2:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&family=Allura&family=Great+Vibes&family=Yellowtail&family=Caveat:wght@500&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <img src="assets/asttrolok-logo.png" alt="" class="brand">
+  <h1>Banner Studio</h1>
+  <span class="hint">800 × 400 blog banners in the Asttrolok house style</span>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="canvas" width="800" height="400"></canvas>
+    </div>
+    <div class="stage-bar">
+      <label class="chk"><input type="checkbox" id="guides"> Guides <small>(red = text limit, blue = fade start)</small></label>
+      <span class="spacer"></span>
+      <span id="heroBadge" class="badge" hidden></span>
+    </div>
+    <div class="export">
+      <label>File name <input id="fileName" placeholder="my-blog-banner"></label>
+      <label>Size
+        <select id="exportScale"><option value="1">800 × 400</option><option value="2">1600 × 800</option></select>
+      </label>
+      <label>Quality <input id="quality" type="number" min="50" max="100" value="90"></label>
+      <button id="exportJpg" class="primary">Download JPG</button>
+      <button id="exportPng">PNG</button>
+    </div>
+    <div class="export">
+      <button id="saveJson">Save design (.json)</button>
+      <label class="file-btn">Open design… <input type="file" id="loadJson" accept=".json,application/json" hidden></label>
+      <span class="hint">Designs keep text, colours and crop. Re-pick the image after opening if it is not in the library.</span>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <details open>
+      <summary>1 · Headline</summary>
+      <div class="row">
+        <label>Pattern
+          <select id="preset"><option value="">— start from a pattern —</option></select>
+        </label>
+        <label>Language
+          <select id="lang"><option value="en">English (Sora)</option><option value="hi">Hindi (Baloo 2)</option></select>
+        </label>
+      </div>
+      <div id="lines"></div>
+      <div class="row">
+        <button id="addText">+ Text line</button>
+        <button id="addScript">+ Script line</button>
+      </div>
+      <p class="hint">One script word per banner, in the accent colour. Keep text left of the red guide.</p>
+    </details>
+
+    <details open>
+      <summary>2 · Image</summary>
+      <div class="tabs">
+        <button data-tab="search" class="on">Stock search</button>
+        <button data-tab="library">Library</button>
+        <button data-tab="upload">Upload</button>
+      </div>
+      <div class="tab" data-tab="search">
+        <div class="row">
+          <input id="searchTerm" placeholder="e.g. golden zodiac wheel dark" class="grow">
+          <button id="searchBtn">Search</button>
+        </div>
+        <p class="hint" id="stockHint">Use mood words — “dark”, “silhouette”, “golden glow”, “night sky”. Click a result to try it; “Use full-res” downloads it.</p>
+        <div id="results" class="grid"></div>
+        <div class="row"><button id="moreBtn" hidden>More results</button></div>
+      </div>
+      <div class="tab" data-tab="library" hidden>
+        <p class="hint">Full-res images already downloaded on this server — reusing them costs no downloads.</p>
+        <div id="library" class="grid"></div>
+      </div>
+      <div class="tab" data-tab="upload" hidden>
+        <input type="file" id="upload" accept="image/*">
+        <p class="hint">Use a 2:1 or wider image with a dark left side and the subject on the right.</p>
+      </div>
+
+      <div class="sliders">
+        <label>Zoom <input type="range" id="zoom" min="60" max="220" value="100"><output id="zoomOut"></output></label>
+        <label>Left <input type="range" id="heroX" min="-600" max="600" value="240"><output id="heroXOut"></output></label>
+        <label>Up/down <input type="range" id="heroY" min="0" max="100" value="50"><output id="heroYOut"></output></label>
+        <div class="row">
+          <button id="alignRight">Align right edge</button>
+          <span class="hint">Tip: drag the image in the preview.</span>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>3 · Colours &amp; layout</summary>
+      <div class="row">
+        <button id="autoColours" class="primary">Pick colours from image</button>
+      </div>
+      <div class="row colours">
+        <label>Panel <input type="color" id="panel"></label>
+        <div class="swatches" id="panelSwatches"></div>
+      </div>
+      <div class="row colours">
+        <label>Accent <input type="color" id="accent"></label>
+        <div class="swatches" id="accentSwatches"></div>
+      </div>
+      <div class="row colours">
+        <label>Text <input type="color" id="text"></label>
+        <span class="hint">White by default; cream or moon-blue only to match the image.</span>
+      </div>
+      <div class="sliders">
+        <label>Fade starts <input type="range" id="fadeStart" min="120" max="420" value="250"><output id="fadeStartOut"></output></label>
+        <label>Fade width <input type="range" id="fadeWidth" min="40" max="320" value="170"><output id="fadeWidthOut"></output></label>
+        <label>Left margin <input type="range" id="left" min="20" max="80" value="50"><output id="leftOut"></output></label>
+      </div>
+    </details>
+  </aside>
+</main>
+
+<template id="lineTpl">
+  <div class="line">
+    <div class="line-head">
+      <select class="kind">
+        <option value="reg">Regular</option>
+        <option value="light">Light</option>
+        <option value="bold">Bold</option>
+        <option value="sub">Subtitle</option>
+        <option value="hl">Highlight (accent)</option>
+        <option value="script">Script word</option>
+      </select>
+      <input class="t grow" placeholder="Text">
+      <input class="size" type="number" min="10" max="90" placeholder="size" title="Font size (blank = default)">
+      <button class="up" title="Move up">↑</button>
+      <button class="down" title="Move down">↓</button>
+      <button class="del" title="Remove">✕</button>
+    </div>
+    <div class="line-extra text-only">
+      <label>Accent word <input class="key" placeholder="(optional)"></label>
+      <label class="chk"><input type="checkbox" class="hasAfter"> Script word after this line</label>
+    </div>
+    <div class="script-box">
+      <label class="after-word">Word <input class="aw" placeholder="Delayed"></label>
+      <label>Font <select class="sfont"></select></label>
+      <label>Size <input class="ssize" type="number" min="14" max="120"></label>
+      <label>X <input class="sx" type="number" step="1"></label>
+      <label>Y <input class="sy" type="number" step="1"></label>
+      <label>Tilt° <input class="srot" type="number" step="1"></label>
+      <label class="script-only">Space above <input class="mt" type="number" step="1"></label>
+      <label class="script-only">Space below <input class="mb" type="number" step="1"></label>
+    </div>
+  </div>
+</template>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

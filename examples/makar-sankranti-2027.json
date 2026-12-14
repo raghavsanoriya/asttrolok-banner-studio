@@ -1,0 +1,30 @@
+{
+  "hero": "139594362.jpg",
+  "heroSize": "auto 100%",
+  "heroPos": "240px 50%",
+  "panel": "#120701",
+  "accent": "#F7C21A",
+  "fadeStart": 250,
+  "lines": [
+    {
+      "t": "Makar Sankranti 2027:",
+      "s": "reg",
+      "size": 29
+    },
+    {
+      "t": "Date, Muhurat &",
+      "s": "reg",
+      "size": 29
+    },
+    {
+      "script": "Significance",
+      "font": "sign",
+      "x": 58,
+      "y": 4,
+      "rot": -5,
+      "size": 54,
+      "mt": -10,
+      "mb": 0
+    }
+  ]
+}

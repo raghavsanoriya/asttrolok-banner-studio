@@ -1,0 +1,38 @@
+{
+  "hero": "289024816.jpg",
+  "panel": "#000000",
+  "fadeStart": 300,
+  "accent": "#F7C21A",
+  "heroSize": "auto 110%",
+  "heroPos": "300px 50%",
+  "lines": [
+    {
+      "t": "Zodiac Signs That",
+      "s": "reg",
+      "size": 28
+    },
+    {
+      "t": "Will Attract",
+      "s": "reg",
+      "size": 28,
+      "after": {
+        "script": "Wealth",
+        "font": "sign",
+        "size": 54,
+        "rot": -4,
+        "x": 8,
+        "y": 8
+      }
+    },
+    {
+      "t": "and Financial Success",
+      "s": "reg",
+      "size": 28
+    },
+    {
+      "t": "in 2027",
+      "s": "reg",
+      "size": 28
+    }
+  ]
+}

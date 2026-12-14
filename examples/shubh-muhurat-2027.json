@@ -1,0 +1,32 @@
+{
+  "hero": "429226888.jpg",
+  "panel": "#000000",
+  "fadeStart": 250,
+  "accent": "#F7C21A",
+  "heroSize": "auto 118%",
+  "heroPos": "190px 88%",
+  "lines": [
+    {
+      "script": "Shubh",
+      "font": "sign",
+      "size": 56,
+      "rot": -4,
+      "x": 0,
+      "y": 8,
+      "mt": 0,
+      "mb": -12
+    },
+    {
+      "t": "Muhurat 2027:",
+      "s": "bold"
+    },
+    {
+      "t": "Marriage, Griha Pravesh",
+      "s": "sub"
+    },
+    {
+      "t": "and Vehicle",
+      "s": "sub"
+    }
+  ]
+}

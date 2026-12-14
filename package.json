@@ -1,0 +1,14 @@
+{
+  "name": "asttrolok-banner-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Make Asttrolok blog banners (800x400) in the house style, with Magnific stock search.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

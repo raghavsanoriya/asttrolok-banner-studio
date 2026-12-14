@@ -1,0 +1,78 @@
+:root {
+  --bg: #0d0d10;
+  --card: #17171c;
+  --card2: #1f1f26;
+  --line: #2c2c35;
+  --text: #ececf1;
+  --muted: #9a9aa8;
+  --gold: #f7c21a;
+  --radius: 10px;
+  font-family: "Sora", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-size: 13px; }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+header .brand { height: 34px; }
+header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+.hint { color: var(--muted); font-size: 12px; }
+small { color: var(--muted); }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; padding: 20px; align-items: start; }
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+
+.stage { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.canvas-wrap { background: repeating-conic-gradient(#222 0% 25%, #1a1a1a 0% 50%) 50% / 20px 20px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+#canvas { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; cursor: grab; }
+#canvas.dragging { cursor: grabbing; }
+.stage-bar, .export, .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+.badge { background: #3a2a00; color: var(--gold); border: 1px solid #6b4f00; padding: 3px 8px; border-radius: 99px; font-size: 11px; }
+
+.panel { display: flex; flex-direction: column; gap: 12px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+summary { font-weight: 600; font-size: 14px; cursor: pointer; margin-bottom: 10px; }
+details > * + * { margin-top: 10px; }
+
+label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+input, select, button {
+  font: inherit; color: var(--text); background: var(--card2); border: 1px solid var(--line);
+  border-radius: 7px; padding: 6px 8px;
+}
+input:focus, select:focus { outline: 1px solid var(--gold); }
+input[type="number"] { width: 64px; }
+input[type="color"] { width: 40px; height: 30px; padding: 2px; }
+input[type="range"] { flex: 1; padding: 0; }
+button { cursor: pointer; }
+button:hover { border-color: #555; }
+button.primary { background: var(--gold); color: #1a1300; border-color: var(--gold); font-weight: 600; }
+.grow { flex: 1; min-width: 0; }
+.file-btn { background: var(--card2); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; color: var(--text); cursor: pointer; }
+.chk { gap: 5px; }
+
+.sliders { display: flex; flex-direction: column; gap: 6px; }
+.sliders label { display: flex; }
+.sliders output { width: 48px; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.line { background: var(--card2); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.line-head { display: flex; gap: 5px; align-items: center; }
+.line-head select.kind { width: 104px; flex: none; }
+.line-head input.t { flex: 1; min-width: 120px; }
+.line-head input.size { width: 52px; }
+.line-head button { padding: 4px 7px; }
+.line-extra, .script-box { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.script-box { border-left: 2px solid var(--gold); padding-left: 8px; }
+.script-box input[type="number"] { width: 56px; }
+.line.is-script .text-only, .line:not(.is-script):not(.has-after) .script-box, .line.is-script .after-word { display: none; }
+.line:not(.is-script) .script-only { display: none; }
+.line .key { width: 100px; }
+
+.tabs { display: flex; gap: 4px; }
+.tabs button.on { border-color: var(--gold); color: var(--gold); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 330px; overflow: auto; }
+.grid .item { position: relative; border-radius: 6px; overflow: hidden; border: 2px solid transparent; cursor: pointer; background: #000; }
+.grid .item.on { border-color: var(--gold); }
+.grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.grid .lic { position: absolute; top: 3px; right: 3px; font-size: 10px; background: rgba(0, 0, 0, .7); padding: 1px 5px; border-radius: 4px; }
+.grid .use { position: absolute; left: 3px; bottom: 3px; right: 3px; font-size: 11px; padding: 3px; background: var(--gold); color: #1a1300; border: 0; font-weight: 600; }
+.colours .swatches { display: flex; gap: 4px; flex-wrap: wrap; }
+.swatches button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid #555; }

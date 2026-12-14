@@ -1,0 +1,35 @@
+{
+  "hero": "412442185.jpg",
+  "panel": "#000000",
+  "fadeStart": 300,
+  "accent": "#F7C21A",
+  "heroSize": "auto 100%",
+  "heroPos": "right 50%",
+  "lines": [
+    {
+      "t": "Top 5 Zodiac Signs",
+      "s": "reg",
+      "size": 29
+    },
+    {
+      "t": "That Will Attract",
+      "s": "reg",
+      "size": 29
+    },
+    {
+      "script": "Success",
+      "font": "sign",
+      "size": 52,
+      "rot": -4,
+      "x": 60,
+      "y": 6,
+      "mt": -4,
+      "mb": -12
+    },
+    {
+      "t": "in 2027",
+      "s": "reg",
+      "size": 29
+    }
+  ]
+}

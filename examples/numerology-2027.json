@@ -1,0 +1,31 @@
+{
+  "hero": "425131706.jpg",
+  "panel": "#000000",
+  "fadeStart": 290,
+  "accent": "#F7C21A",
+  "heroSize": "auto 110%",
+  "heroPos": "280px 50%",
+  "lines": [
+    {
+      "t": "Numerology 2027",
+      "s": "bold",
+      "size": 31
+    },
+    {
+      "t": "for Birth",
+      "s": "reg",
+      "after": {
+        "script": "Numbers",
+        "font": "sign",
+        "size": 48,
+        "rot": -4,
+        "x": 8,
+        "y": 8
+      }
+    },
+    {
+      "t": "1 to 9",
+      "s": "reg"
+    }
+  ]
+}

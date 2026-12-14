@@ -1,0 +1,30 @@
+{
+  "hero": "261005347.jpg",
+  "panel": "#000000",
+  "fadeStart": 250,
+  "accent": "#F7C21A",
+  "heroSize": "auto 110%",
+  "heroPos": "200px 50%",
+  "lines": [
+    {
+      "script": "Lucky",
+      "font": "sign",
+      "size": 58,
+      "rot": -4,
+      "x": 0,
+      "y": 6,
+      "mt": 0,
+      "mb": -14
+    },
+    {
+      "t": "Numbers and Colours",
+      "s": "reg",
+      "size": 29
+    },
+    {
+      "t": "for 2027 by Sign",
+      "s": "reg",
+      "size": 29
+    }
+  ]
+}
