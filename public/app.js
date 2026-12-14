@@ -1,5 +1,6 @@
 import { render, loadFonts, samplePanel, sampleAccent, SCRIPT_FONTS, DEFAULTS, W, H } from "./renderer.js";
 import { PRESETS, ACCENTS, PANELS } from "./presets.js";
+import * as stock from "./stock.js";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("canvas");
@@ -10,7 +11,6 @@ let state = structuredClone({ ...DEFAULTS, ...PRESETS["A — 3 lines + script wo
 let heroImg = null;
 let heroSrc = null;          // { kind: "preview" | "full" | "upload", url, id? }
 let logoImg = null;
-let stockEnabled = false;
 let lastSearch = { term: "", page: 1 };
 
 function loadImage(url) {
@@ -251,20 +251,13 @@ document.querySelectorAll(".tabs button").forEach((b) => {
   };
 });
 
-async function api(path, opts) {
-  const r = await fetch(path, opts);
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || r.statusText);
-  return j;
-}
-
 async function search(page = 1) {
   const term = $("searchTerm").value.trim();
   if (!term) return;
   lastSearch = { term, page };
   $("searchBtn").disabled = true;
   try {
-    const j = await api(`/api/search?term=${encodeURIComponent(term)}&page=${page}`);
+    const j = await stock.search(term, page);
     const grid = $("results");
     if (page === 1) grid.innerHTML = "";
     for (const it of j.items) grid.appendChild(resultItem(it));
@@ -281,7 +274,11 @@ function resultItem(it) {
   const d = document.createElement("div");
   d.className = "item";
   d.title = it.title || "";
-  d.innerHTML = `<img loading="lazy" src="${it.preview}" alt=""><span class="lic">${it.licence || ""}</span>`;
+  const im = document.createElement("img");
+  im.loading = "lazy"; im.alt = ""; im.src = it.preview;
+  const lic = document.createElement("span");
+  lic.className = "lic"; lic.textContent = it.licence || "";
+  d.append(im, lic);
   d.onclick = async (ev) => {
     if (ev.target.classList.contains("use")) return;
     document.querySelectorAll("#results .item").forEach((x) => x.classList.toggle("on", x === d));
@@ -292,11 +289,10 @@ function resultItem(it) {
     btn.onclick = async () => {
       btn.disabled = true; btn.textContent = "Downloading…";
       try {
-        const j = await api("/api/download", {
-          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: it.id, preview: it.preview }),
-        });
+        const url = await stock.download(it.id, it.preview);
         const keep = heroSrc && heroSrc.kind === "preview" && heroSrc.id === it.id;
-        await useHero(j.url, { kind: "full", url: j.url, id: it.id }, { fresh: !keep });
+        await useHero(url, { kind: "full", url: stock.getMode() === "server" ? url : `${it.id}.jpg`, id: it.id }, { fresh: !keep });
+        it.cached = true;
         btn.textContent = "✓ Full-res in use";
       } catch (e) {
         btn.disabled = false; btn.textContent = "Use full-res";
@@ -305,7 +301,7 @@ function resultItem(it) {
     };
     d.appendChild(btn);
     try {
-      await useHero(`/api/proxy?url=${encodeURIComponent(it.preview)}`, { kind: "preview", url: it.preview, id: it.id });
+      await useHero(stock.previewUrl(it.preview), { kind: "preview", url: it.preview, id: it.id });
     } catch (e) { alert(e.message); }
   };
   return d;
@@ -319,15 +315,17 @@ async function loadLibrary() {
   const box = $("library");
   box.innerHTML = `<p class="hint">Loading…</p>`;
   try {
-    const j = await api("/api/library");
-    box.innerHTML = j.items.length ? "" : `<p class="hint">Nothing downloaded yet.</p>`;
-    for (const it of j.items) {
+    const items = await stock.library();
+    box.innerHTML = items.length ? "" : `<p class="hint">Nothing downloaded yet.</p>`;
+    for (const it of items) {
       const d = document.createElement("div");
       d.className = "item";
-      d.innerHTML = `<img loading="lazy" src="${it.thumb}" alt="">`;
+      const im = document.createElement("img");
+      im.loading = "lazy"; im.alt = ""; im.src = it.thumb;
+      d.append(im);
       d.onclick = () => {
         document.querySelectorAll("#library .item").forEach((x) => x.classList.toggle("on", x === d));
-        useHero(it.url, { kind: "full", url: it.url, id: it.id });
+        useHero(it.url, { kind: "full", url: stock.getMode() === "server" ? it.url : `${it.id}.jpg`, id: it.id });
       };
       box.appendChild(d);
     }
@@ -340,6 +338,30 @@ $("upload").onchange = (e) => {
   const f = e.target.files[0];
   if (f) useHero(URL.createObjectURL(f), { kind: "upload", url: f.name });
 };
+
+// ---------- Magnific key (browser mode) ----------
+function refreshStockUi() {
+  const browser = stock.getMode() === "browser";
+  $("keyBox").hidden = !browser;
+  $("searchBtn").disabled = !stock.enabled();
+  $("keyState").textContent = stock.getKey() ? "Key saved in this browser." : "No key yet.";
+  $("clearKey").hidden = !stock.getKey();
+  if (!stock.enabled()) {
+    $("stockHint").textContent = browser
+      ? "Add your Magnific API key above to search stock photos. You can still upload images."
+      : "Stock search is off: set MAGNIFIC_API_KEY in .env on the server. You can still upload images.";
+  } else {
+    $("stockHint").textContent = "Use mood words — “dark”, “silhouette”, “golden glow”, “night sky”. Click a result to try it; “Use full-res” downloads it.";
+  }
+}
+$("saveKey").onclick = () => {
+  const k = $("keyInput").value.trim();
+  if (!k) return;
+  stock.setKey(k);
+  $("keyInput").value = "";
+  refreshStockUi();
+};
+$("clearKey").onclick = () => { stock.setKey(""); refreshStockUi(); };
 
 // ---------- export ----------
 function slug(s) {
@@ -393,7 +415,10 @@ function normalise(c) {
     out.hero.x = px === "right" ? "right" : parseFloat(px) || 0;
     out.hero.y = py ? parseFloat(py) : 50;
   }
-  if (typeof c.hero === "string" && c.hero) out.heroSrc = { kind: "full", url: "/heroes/" + c.hero.split("/").pop() };
+  if (typeof c.hero === "string" && c.hero) {
+    const file = c.hero.split("/").pop();
+    out.heroSrc = { kind: "full", url: file, id: (/^(\d+)\./.exec(file) || [])[1] };
+  }
   delete out.heroSize; delete out.heroPos;
   if (typeof out.hero === "string") out.hero = { ...DEFAULTS.hero };
   return out;
@@ -405,7 +430,8 @@ async function applyDesign(c) {
   delete state.heroSrc;
   heroImg = null; heroSrc = null; setBadge("");
   if (src?.url && src.kind !== "upload") {
-    const url = src.kind === "preview" ? `/api/proxy?url=${encodeURIComponent(src.url)}` : src.url;
+    const url = await stock.resolveSaved(src);
+    if (!url) { setBadge("Image not in this library — search or upload it again"); syncControls(); buildLines(); draw(); return; }
     try {
       const keepX = state.hero.x;
       await useHero(url, src, { fresh: false });
@@ -425,14 +451,8 @@ $("loadJson").onchange = async (e) => {
 // ---------- boot ----------
 (async function boot() {
   logoImg = await loadImage("assets/asttrolok-logo.png").catch(() => null);
-  try {
-    const cfg = await api("/api/config");
-    stockEnabled = cfg.stock;
-  } catch { stockEnabled = false; }
-  if (!stockEnabled) {
-    $("stockHint").textContent = "Stock search is off: set MAGNIFIC_API_KEY in .env on the server. You can still upload images.";
-    $("searchBtn").disabled = true;
-  }
+  await stock.init();
+  refreshStockUi();
   const saved = localStorage.getItem(STORE);
   if (saved) {
     try { await applyDesign(JSON.parse(saved)); return; } catch { /* fall through */ }

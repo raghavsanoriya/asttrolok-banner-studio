@@ -70,6 +70,14 @@
         <button data-tab="upload">Upload</button>
       </div>
       <div class="tab" data-tab="search">
+        <div class="keybox" id="keyBox" hidden>
+          <div class="row">
+            <input id="keyInput" type="password" class="grow" placeholder="Magnific API key" autocomplete="off">
+            <button id="saveKey">Save key</button>
+            <button id="clearKey" hidden>Forget key</button>
+          </div>
+          <p class="hint"><span id="keyState"></span> It is stored only in this browser and sent only to Magnific. Images you download are kept in this browser's library.</p>
+        </div>
         <div class="row">
           <input id="searchTerm" placeholder="e.g. golden zodiac wheel dark" class="grow">
           <button id="searchBtn">Search</button>
@@ -79,7 +87,7 @@
         <div class="row"><button id="moreBtn" hidden>More results</button></div>
       </div>
       <div class="tab" data-tab="library" hidden>
-        <p class="hint">Full-res images already downloaded on this server — reusing them costs no downloads.</p>
+        <p class="hint">Full-res images you already downloaded — reusing them costs no downloads.</p>
         <div id="library" class="grid"></div>
       </div>
       <div class="tab" data-tab="upload" hidden>

@@ -2,7 +2,12 @@
 
 A small web app for making Asttrolok blog banners (800 × 400 JPG) in the house style: dark panel fading into a cinematic image, left-aligned headline with one script accent word, and the Asttrolok logo top-right. Hindi banners use **Baloo 2**.
 
-## Quick start
+## Two ways to run it
+
+- **Online (GitHub Pages)**: the `public/` folder is a complete static app. Open the site, paste your own Magnific API key once (it stays in your browser and is sent only to Magnific), and go. Images you download are kept in your browser's library. The workflow in `.github/workflows/pages.yml` publishes `public/` on every push to `main`.
+- **Your own server (below)**: the key lives on the server, and the whole team shares one image library.
+
+## Quick start (own server)
 
 You need [Node.js](https://nodejs.org) 18 or newer. There is nothing to install with npm.
 
